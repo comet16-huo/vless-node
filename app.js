@@ -1,5 +1,5 @@
-// VLESS + WebSocket 节点（Back4App Containers 免费层）
-// 监听 $PORT（平台注入），TLS 由 Back4App 边缘终止，容器内走明文 HTTP/WS。
+// VLESS + WebSocket 节点（Render 免费 Web Service）
+// 监听 $PORT（平台注入），TLS 由 Render 边缘终止，容器内走明文 HTTP/WS。
 // 路径：WS 固定 /vless；GET / 健康检查；GET /sub 返回订阅（域名按请求 Host 动态生成）。
 
 const http = require('http');
@@ -13,7 +13,7 @@ const WebSocket = require('ws');
 const UUID = process.env.VLESS_UUID || crypto.randomUUID();
 const WS_PATH = process.env.VLESS_PATH || '/vless';
 const PORT = parseInt(process.env.PORT || '8080', 10);
-const NODE_NAME = '直出｜美国 (WS)';
+const NODE_NAME = '直出｜新加坡 (WS)';
 
 function uuidToBytes(uuid) {
   const hex = uuid.replace(/-/g, '');
